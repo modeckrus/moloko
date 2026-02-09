@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оценка разработки E-Commerce платформы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e3a5f;
+            --secondary-color: #2c5282;
+            --accent-color: #3182ce;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --danger-color: #e53e3e;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f7fafc;
+            --bg-tertiary: #edf2f7;
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --border-color: #cbd5e0;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+            --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: var(--bg-secondary);
+        }
+
+        .summary-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--accent-color);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .summary-card h3 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .summary-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.2;
+        }
+
+        .summary-card .subvalue {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .controls {
+            padding: 30px;
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: 1px solid var(--border-color);
+            background: white;
+            color: var(--text-primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: var(--bg-secondary);
+            border-color: var(--accent-color);
+        }
+
+        .btn.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 25px;
+            background: var(--bg-secondary);
+            border-radius: 8px 8px 0 0;
+            border-left: 4px solid var(--accent-color);
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            font-size: 1.5rem;
+        }
+
+        .section-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .section-stats span {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .section-content {
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            overflow: hidden;
+        }
+
+        .section-content.collapsed {
+            display: none;
+        }
+
+        .subsection {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .subsection:last-child {
+            border-bottom: none;
+        }
+
+        .subsection-header {
+            background: var(--bg-tertiary);
+            padding: 12px 25px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.938rem;
+        }
+
+        .task-item {
+            display: grid;
+            grid-template-columns: 40px 1fr auto auto auto;
+            gap: 15px;
+            padding: 15px 25px;
+            align-items: center;
+            border-bottom: 1px solid var(--bg-tertiary);
+            transition: background 0.15s;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        .task-item.optional {
+            background: #fafafa;
+        }
+
+        .task-item.optional.disabled {
+            opacity: 0.5;
+            text-decoration: line-through;
+            background: #f5f5f5;
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--accent-color);
+        }
+
+        .task-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .task-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.938rem;
+        }
+
+        .task-comment {
+            color: var(--text-muted);
+            font-size: 0.813rem;
+        }
+
+        .task-hours,
+        .task-points,
+        .task-cost {
+            font-weight: 600;
+            font-size: 0.938rem;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .task-hours {
+            color: var(--accent-color);
+        }
+
+        .task-points {
+            color: var(--text-secondary);
+        }
+
+        .task-cost {
+            color: var(--success-color);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-optional {
+            background: #fef5e7;
+            color: #d68910;
+        }
+
+        .badge-required {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .section-total {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .section-total-label {
+            font-size: 1.125rem;
+        }
+
+        .section-total-values {
+            display: flex;
+            gap: 30px;
+            font-size: 1.125rem;
+        }
+
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .recommendations {
+            background: white;
+            padding: 30px;
+            margin: 30px;
+            border-radius: 8px;
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .recommendations h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.125rem;
+        }
+
+        .recommendations ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .recommendations li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .recommendations li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            header {
+                padding: 30px 20px;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .summary-cards {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .controls {
+                padding: 20px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                flex-direction: column;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .task-item {
+                grid-template-columns: 30px 1fr;
+                gap: 10px;
+                padding: 12px 15px;
+            }
+
+            .task-hours,
+            .task-points,
+            .task-cost {
+                grid-column: 2;
+                text-align: left;
+                font-size: 0.813rem;
+            }
+
+            .section-stats {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .section-total-values {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s;
+        }
+
+        .toggle-icon.collapsed {
+            transform: rotate(-90deg);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Оценка разработки E-Commerce платформы</h1>
+            <p>Молочная продукция • Полный цикл разработки</p>
+        </header>
+
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h3>Общая стоимость</h3>
+                <div class="value" id="totalCost">-</div>
+                <div class="subvalue">при ставке 3,000 ₽/час</div>
+            </div>
+            <div class="summary-card">
+                <h3>Общее время</h3>
+                <div class="value" id="totalHours">-</div>
+                <div class="subvalue" id="totalDays">-</div>
+            </div>
+            <div class="summary-card">
+                <h3>Срок выполнения</h3>
+                <div class="value">6 мес</div>
+                <div class="subvalue">До августа 2026</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="filter-group">
+                <button class="btn active" onclick="toggleAll(true)">Выбрать все</button>
+                <button class="btn" onclick="toggleAll(false)">Снять все</button>
+                <button class="btn" onclick="toggleMVP()">MVP версия</button>
+                <button class="btn" onclick="toggleOptional()">Только обязательные</button>
+            </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #e8f5e9;"></div>
+                    <span>Обязательно</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #fef5e7;"></div>
+                    <span>Опционально</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content" id="content">
+            <!-- Content will be generated by JavaScript -->
+        </div>
+
+        <footer>
+        </footer>
+    </div>
+
+    <script>
+        const HOURLY_RATE = 3000;
+
+        const projectData = {
+            backend: {
+                title: "Backend (Server - Rust/Axum)",
+                icon: "⚙️",
+                items: [
+                    {
+                        category: "SMS интеграция",
+                        tasks: [
+                            { name: "REST клиент для SMS провайдера", comment: "Универсальный адаптер для разных провайдеров", hours: 8, points: 2, required: true }
+                        ]
+                    },
+                    {
+                        category: "Система скидок (расширенная)",
+                        tasks: [
+                            { name: "Оптовые скидки (от количества)", comment: "Таблица скидок, применение", hours: 12, points: 3, required: true },
+                            { name: "Промокоды (CRUD + применение)", comment: "Модели, валидация, ограничения", hours: 16, points: 4, required: true },
+                            { name: "Бонусная программа", comment: "Начисление/списание баллов", hours: 20, points: 5, required: false },
+                            { name: "Разные цены по регионам/магазинам", comment: "Модель, API, миграции", hours: 14, points: 4, required: true }
+                        ]
+                    },
+                    {
+                        category: "Работа с заказами (расширенная)",
+                        tasks: [
+                            { name: "Самовывоз из магазина", comment: "Выбор точки, резервирование", hours: 10, points: 2, required: true },
+                            { name: "Интеграция с курьерскими службами", comment: "API СДЭК/Boxberry (базовая)", hours: 24, points: 6, required: false },
+                            { name: "Расчет доставки", comment: "Логика, тарифы", hours: 12, points: 3, required: false },
+                            { name: "Предзаказы (товара нет)", comment: "Статусы, уведомления", hours: 8, points: 2, required: true },
+                            { name: "Частичная отгрузка заказа", comment: "Логика разделения, статусы", hours: 10, points: 3, required: false }
+                        ]
+                    },
+                    {
+                        category: "Каталог (расширенный)",
+                        tasks: [
+                            { name: "Фильтры по характеристикам", comment: "Динамические фильтры из specifications", hours: 20, points: 5, required: true },
+                            { name: "Продвинутая сортировка", comment: "По популярности, рейтингу, новизне", hours: 8, points: 2, required: true },
+                            { name: "Сравнение товаров", comment: "Сохранение списка, API сравнения", hours: 12, points: 3, required: false },
+                            { name: "Избранное/Wishlist", comment: "CRUD, синхронизация", hours: 10, points: 2, required: true },
+                            { name: "Полнотекстовый поиск (PostgreSQL FTS)", comment: "Настройка индексов, релевантность", hours: 16, points: 4, required: true }
+                        ]
+                    },
+                    {
+                        category: "Интеграция платежей (СБП + рекарринг)",
+                        tasks: [
+                            { name: "Интеграция СБП", comment: "ЮKassa/CloudPayments API", hours: 20, points: 5, required: true },
+                            { name: "Привязка карт", comment: "Сохранение токенов, безопасность", hours: 12, points: 3, required: true },
+                            { name: "Рекарринговые платежи", comment: "Автоплатежи, подписки", hours: 16, points: 4, required: false },
+                            { name: "Webhook обработка платежей", comment: "Статусы, retry логика", hours: 10, points: 2, required: true }
+                        ]
+                    },
+                    {
+                        category: "1C/ERP интеграция",
+                        tasks: [
+                            { name: "Синхронизация заказов (app → 1C)", comment: "XML/JSON обмен", hours: 24, points: 6, required: false },
+                            { name: "Синхронизация остатков (реалтайм)", comment: "Polling/webhook от 1C", hours: 20, points: 5, required: false },
+                            { name: "Синхронизация цен и скидок", comment: "Обновление из 1C", hours: 12, points: 3, required: false },
+                            { name: "Обработка ошибок синхронизации", comment: "Логирование, retry, алерты", hours: 8, points: 2, required: false }
+                        ]
+                    },
+                    {
+                        category: "Геолокация и магазины",
+                        tasks: [
+                            { name: "API выбора города", comment: "Справочник городов", hours: 6, points: 1, required: true },
+                            { name: "API магазинов/складов", comment: "CRUD, координаты, часы работы", hours: 12, points: 3, required: true },
+                            { name: "Наличие товара по магазинам", comment: "Связь Product ↔ Store, API", hours: 14, points: 4, required: true },
+                            { name: "Геопоиск ближайших магазинов", comment: "PostGIS или расчет расстояний", hours: 10, points: 3, required: true }
+                        ]
+                    },
+                    {
+                        category: "Аналитика и отчеты",
+                        tasks: [
+                            { name: "Статистика продаж (дашборд)", comment: "Aggregated queries", hours: 16, points: 4, required: true },
+                            { name: "Отчет по остаткам", comment: "Группировка, экспорт", hours: 10, points: 2, required: false },
+                            { name: "Отчет по конверсии", comment: "Воронка продаж", hours: 12, points: 3, required: false },
+                            { name: "Экспорт отчетов (Excel/PDF)", comment: "Библиотека генерации", hours: 14, points: 3, required: false }
+                        ]
+                    },
+                    {
+                        category: "Производительность и масштабирование",
+                        tasks: [
+                            { name: "ReadySet для кэширования каталога", comment: "Интеграция, invalidation", hours: 16, points: 4, required: true },
+                            { name: "Оптимизация запросов (индексы)", comment: "Анализ slow queries", hours: 12, points: 3, required: true },
+                            { name: "Rate limiting", comment: "Защита от DDoS", hours: 8, points: 2, required: true },
+                            { name: "Настройка мониторинга (Grafana/Prometheus)", comment: "Метрики, алерты", hours: 16, points: 4, required: false }
+                        ]
+                    },
+                    {
+                        category: "Многоязычность (опционально)",
+                        tasks: [
+                            { name: "i18n инфраструктура", comment: "Таблицы переводов, API", hours: 20, points: 5, required: false },
+                            { name: "Переводы базовых текстов (2 языка)", comment: "Контент", hours: 12, points: 3, required: false }
+                        ]
+                    },
+                    {
+                        category: "Email рассылки",
+                        tasks: [
+                            { name: "Интеграция SMTP клиента", comment: "Подключение к Stalwart/внешнему SMTP", hours: 10, points: 2, required: true },
+                            { name: "Email шаблоны (заказ, регистрация, уведомления)", comment: "HTML письма с брендингом", hours: 16, points: 4, required: true },
+                            { name: "Массовые рассылки", comment: "Queue система для email", hours: 12, points: 3, required: false },
+                            { name: "Отписка от рассылки", comment: "Unsubscribe механизм", hours: 6, points: 1, required: true }
+                        ]
+                    }
+                ]
+            },
+            webui: {
+                title: "Web UI (Leptos/WASM)",
+                icon: "🌐",
+                items: [
+                    {
+                        category: "Дизайн система и темизация",
+                        tasks: [
+                            { name: "Темная тема (light/dark)", comment: "CSS переменные, переключатель", hours: 20, points: 5, required: true },
+                            { name: "UI Kit (кнопки, инпуты, карточки)", comment: "Компоненты с темными стилями", hours: 24, points: 6, required: true },
+                            { name: "Адаптивная верстка (responsive)", comment: "Mobile-first подход", hours: 16, points: 4, required: true },
+                            { name: "Анимации и transitions", comment: "Быстрые переходы, плавные тени", hours: 12, points: 3, required: false }
+                        ]
+                    },
+                    {
+                        category: "Каталог и листинги",
+                        tasks: [
+                            { name: "Страница каталога с фильтрами", comment: "Сайдбар, динамические фильтры", hours: 24, points: 6, required: true },
+                            { name: "Карточки товаров в сетке", comment: "Grid layout, lazy loading", hours: 16, points: 4, required: true },
+                            { name: "Сортировка и пагинация", comment: "UI компоненты", hours: 10, points: 2, required: true },
+                            { name: "Полнотекстовый поиск с автодополнением", comment: "Debounce, dropdown результатов", hours: 14, points: 4, required: true }
+                        ]
+                    },
+                    {
+                        category: "Карточка товара",
+                        tasks: [
+                            { name: "Галерея изображений", comment: "Zoom, свайпы, видео", hours: 16, points: 4, required: true },
+                            { name: "Вариации товара (если есть)", comment: "Выбор опций", hours: 12, points: 3, required: false },
+                            { name: "Отзывы и рейтинг", comment: "Компонент с фильтрацией", hours: 14, points: 4, required: true },
+                            { name: "Похожие товары", comment: "Горизонтальный скролл", hours: 8, points: 2, required: true },
+                            { name: "Кнопка 'В корзину' с анимацией", comment: "Feedback", hours: 6, points: 1, required: true },
+                            { name: "Избранное (wishlist)", comment: "Иконка сердечка, синхронизация", hours: 10, points: 2, required: true }
+                        ]
+                    },
+                    {
+                        category: "Корзина и оформление заказа",
+                        tasks: [
+                            { name: "Страница корзины", comment: "Список, обновление количества", hours: 16, points: 4, required: true },
+                            { name: "Применение промокода", comment: "Инпут, валидация", hours: 8, points: 2, required: true },
+                            { name: "Выбор способа доставки", comment: "Радио-кнопки, расчет стоимости", hours: 12, points: 3, required: true },
+                            { name: "Выбор магазина для самовывоза", comment: "Карта + список", hours: 14, points: 4, required: true },
+                            { name: "Форма оформления заказа", comment: "Валидация, UX", hours: 16, points: 4, required: true },
+                            { name: "Интеграция платежей (фронтенд)", comment: "Redirect на платежный шлюз", hours: 10, points: 2, required: true },
+                            { name: "Страница подтверждения заказа", comment: "Success screen", hours: 6, points: 1, required: true }
+                        ]
+                    },
+                    {
+                        category: "Личный кабинет",
+                        tasks: [
+                            { name: "История заказов", comment: "Список с фильтрами", hours: 14, points: 4, required: true },
+                            { name: "Детали заказа", comment: "Развернутая информация", hours: 10, points: 2, required: true },
+                            { name: "Трекинг заказа", comment: "Статус-бар, уведомления", hours: 12, points: 3, required: true },
+                            { name: "Редактирование профиля", comment: "Форма с валидацией", hours: 10, points: 2, required: true },
+                            { name: "Бонусы и промокоды", comment: "Отображение баланса", hours: 8, points: 2, required: false },
+                            { name: "Избранные товары", comment: "Список с удалением", hours: 8, points: 2, required: true }
+                        ]
+                    },
+                    {
+                        category: "Дополнительные страницы",
+                        tasks: [
+                            { name: "Главная страница", comment: "Баннеры, подборки, акции", hours: 20, points: 5, required: true },
+                            { name: "Страница 'О нас'", comment: "Статический контент", hours: 6, points: 1, required: true },
+                            { name: "FAQ страница", comment: "Аккордеон", hours: 8, points: 2, required: true },
+                            { name: "Контакты + карта", comment: "Яндекс.Карты embed", hours: 8, points: 2, required: true },
+                            { name: "Политика конфиденциальности", comment: "Статика", hours: 4, points: 1, required: true }
+                        ]
+                    },
+                    {
+                        category: "Интеграции",
+                        tasks: [
+                            { name: "Яндекс.Метрика", comment: "Трекинг событий", hours: 6, points: 1, required: true },
+                            { name: "Обработка Deep Links", comment: "Переход на продукт из уведомления", hours: 8, points: 2, required: true },
+                            { name: "PWA манифест", comment: "Установка как приложение", hours: 8, points: 2, required: false },
+                            { name: "Офлайн режим (Service Worker)", comment: "Кэширование критичных страниц", hours: 16, points: 4, required: false }
+                        ]
+                    },
+                    {
+                        category: "Тестирование и оптимизация",
+                        tasks: [
+                            { name: "E2E тесты (основные флоу)", comment: "Playwright/Cypress", hours: 24, points: 6, required: false },
+                            { name: "Оптимизация bundle size", comment: "Code splitting, lazy load", hours: 12, points: 3, required: true },
+                            { name: "Lighthouse оптимизация (90+ score)", comment: "Performance, SEO", hours: 16, points: 4, required: false }
+                        ]
+                    }
+                ]
+            },
+            admin: {
+                title: "Admin Panel (Leptos)",
+                icon: "👨‍💼",
+                items: [
+                    {
+                        category: "Дизайн и UX",
+                        tasks: [
+                            { name: "Темная тема админки", comment: "Консистентно с основным UI", hours: 12, points: 3, required: true },
+                            { name: "Sidebar навигация улучшенная", comment: "Иконки, сворачивание", hours: 8, points: 2, required: true }
+                        ]
+                    },
+                    {
+                        category: "Расширение функционала",
+                        tasks: [
+                            { name: "Управление промокодами", comment: "CRUD, статистика использования", hours: 16, points: 4, required: true },
+                            { name: "Управление бонусами", comment: "Начисление/списание вручную", hours: 12, points: 3, required: false },
+                            { name: "Управление магазинами/складами", comment: "CRUD, карта", hours: 14, points: 4, required: true },
+                            { name: "Управление баннерами/акциями", comment: "Загрузка изображений, планирование", hours: 18, points: 5, required: true },
+                            { name: "Управление контентом (CMS)", comment: "Редактор для страниц", hours: 24, points: 6, required: false }
+                        ]
+                    },
+                    {
+                        category: "Отчеты и аналитика",
+                        tasks: [
+                            { name: "Дашборд с графиками", comment: "Chart.js интеграция", hours: 20, points: 5, required: true },
+                            { name: "Страница отчетов", comment: "Фильтры, экспорт", hours: 16, points: 4, required: false },
+                            { name: "Статистика по товарам", comment: "Популярные, с низкими остатками", hours: 12, points: 3, required: false },
+                            { name: "Анализ конверсии воронки", comment: "Визуализация", hours: 14, points: 4, required: false }
+                        ]
+                    },
+                    {
+                        category: "Управление заказами (расширенное)",
+                        tasks: [
+                            { name: "Печать накладных/чеков", comment: "PDF генерация", hours: 12, points: 3, required: true },
+                            { name: "Массовые операции с заказами", comment: "Bulk update статусов", hours: 10, points: 2, required: false }
+                        ]
+                    },
+                    {
+                        category: "Роли и права (доработка)",
+                        tasks: [
+                            { name: "Детальная настройка прав", comment: "UI для управления permissions", hours: 16, points: 4, required: true }
+                        ]
+                    },
+                    {
+                        category: "Интеграция с 1C",
+                        tasks: [
+                            { name: "UI для мониторинга синхронизации", comment: "Логи, ошибки, retry", hours: 12, points: 3, required: false }
+                        ]
+                    }
+                ]
+            },
+            mobile: {
+                title: "Mobile App (Flutter)",
+                icon: "📱",
+                items: [
+                    {
+                        category: "Инфраструктура",
+                        tasks: [
+                            { name: "Подготовка окружений (dev/prod)", comment: "Flavors, конфиги", hours: 12, points: 2, required: true },
+                            { name: "Настройка темы, стили, шрифты", comment: "Темная тема + light/dark", hours: 16, points: 3, required: true },
+                            { name: "UI Kit компонентов", comment: "Переиспользуемые виджеты", hours: 20, points: 5, required: true },
+                            { name: "Навигация (go_router)", comment: "Настройка роутинга", hours: 8, points: 2, required: true },
+                            { name: "State management (Riverpod/Bloc)", comment: "Архитектура", hours: 12, points: 3, required: true }
+                        ]
+                    },
+                    {
+                        category: "Интеграции",
+                        tasks: [
+                            { name: "Яндекс.Карты (android/ios)", comment: "Настройка SDK, базовые фичи", hours: 14, points: 4, required: true },
+                            { name: "Push уведомления (FCM)", comment: "Android + iOS конфиг", hours: 12, points: 2, required: true },
+                            { name: "Deep Links / App Links", comment: "Настройка, обработка", hours: 14, points: 6, required: true },
+                            { name: "Яндекс.Метрика", comment: "События, логирование", hours: 4, points: 1, required: true }
+                        ]
+                    },
+                    {
+                        category: "Сетевой слой",
+                        tasks: [
+                            { name: "HTTP клиент (Dio)", comment: "Interceptors, retry", hours: 10, points: 2, required: true },
+                            { name: "Кэширование (Hive/Drift)", comment: "Локальная БД для offline", hours: 12, points: 4, required: true },
+                            { name: "Слушатель состояния сети", comment: "UI уведомления", hours: 6, points: 2, required: true },
+                            { name: "Обработка ошибок", comment: "UI + логирование", hours: 8, points: 2, required: true }
+                        ]
+                    },
+                    {
+                        category: "Авторизация",
+                        tasks: [
+                            { name: "Экран ввода телефона", comment: "UI + валидация", hours: 8, points: 2, required: true },
+                            { name: "Экран ввода SMS кода", comment: "Таймер, повтор", hours: 10, points: 2, required: true },
+                            { name: "Хранение токенов (secure_storage)", comment: "JWT refresh flow", hours: 8, points: 2, required: true }
+                        ]
+                    },
+                    {
+                        category: "Геолокация и магазины",
+                        tasks: [
+                            { name: "Компонент выбора города", comment: "Автодополнение, сохранение", hours: 12, points: 2, required: true },
+                            { name: "Компонент выбора магазина", comment: "Карта + список", hours: 10, points: 2, required: true },
+                            { name: "Информация о магазине", comment: "Детальная страница", hours: 6, points: 1, required: true },
+                            { name: "Геопоиск ближайших магазинов", comment: "Интеграция с API", hours: 10, points: 3, required: true }
+                        ]
+                    },
+                    {
+                        category: "Каталог",
+                        tasks: [
+                            { name: "Главная страница", comment: "Баннеры, категории, акции", hours: 20, points: 5, required: true },
+                            { name: "Список категорий", comment: "Grid/List view", hours: 10, points: 2, required: true },
+                            { name: "Список товаров с фильтрами", comment: "Боттом-шит фильтров", hours: 24, points: 6, required: true },
+                            { name: "Карточка товара", comment: "Галерея, описание, отзывы", hours: 20, points: 5, required: true },
+                            { name: "Поиск с автодополнением", comment: "Debounce, история", hours: 14, points: 4, required: true },
+                            { name: "Избранное (wishlist)", comment: "Список с удалением", hours: 10, points: 2, required: true },
+                            { name: "Сравнение товаров", comment: "Таблица сравнения", hours: 12, points: 3, required: false }
+                        ]
+                    },
+                    {
+                        category: "Корзина и заказ",
+                        tasks: [
+                            { name: "Экран корзины", comment: "Список, количество, итого", hours: 16, points: 4, required: true },
+                            { name: "Применение промокода", comment: "Инпут, валидация", hours: 8, points: 2, required: true },
+                            { name: "Выбор способа доставки", comment: "Варианты, расчет", hours: 12, points: 3, required: true },
+                            { name: "Выбор магазина (самовывоз)", comment: "Карта + список", hours: 12, points: 3, required: true },
+                            { name: "Форма оформления заказа", comment: "Мультишаговая, валидация", hours: 20, points: 5, required: true },
+                            { name: "Интеграция платежей", comment: "Redirect на СБП/карты", hours: 12, points: 3, required: true },
+                            { name: "Экран подтверждения заказа", comment: "Success/Error states", hours: 8, points: 2, required: true }
+                        ]
+                    },
+                    {
+                        category: "Личный кабинет",
+                        tasks: [
+                            { name: "Профиль пользователя", comment: "Редактирование, аватар", hours: 12, points: 3, required: true },
+                            { name: "История заказов", comment: "Список с фильтрами", hours: 14, points: 4, required: true },
+                            { name: "Детали заказа", comment: "Развернутая инфо", hours: 10, points: 2, required: true },
+                            { name: "Трекинг заказа", comment: "Статус-бар", hours: 10, points: 3, required: true },
+                            { name: "Бонусы пользователя", comment: "Баланс, история", hours: 10, points: 2, required: false },
+                            { name: "Мои промокоды", comment: "Список доступных", hours: 8, points: 2, required: true }
+                        ]
+                    },
+                    {
+                        category: "Чат с поддержкой",
+                        tasks: [
+                            { name: "Список чатов", comment: "История сообщений", hours: 10, points: 2, required: true },
+                            { name: "Экран чата", comment: "Текст, изображения", hours: 16, points: 4, required: true },
+                            { name: "WebSocket интеграция", comment: "Real-time сообщения", hours: 14, points: 4, required: true },
+                            { name: "Уведомления о новых сообщениях", comment: "Локальные + push", hours: 8, points: 2, required: true }
+                        ]
+                    },
+                    {
+                        category: "Дополнительные экраны",
+                        tasks: [
+                            { name: "FAQ", comment: "Аккордеон", hours: 8, points: 2, required: true },
+                            { name: "О компании", comment: "Статика", hours: 4, points: 1, required: true },
+                            { name: "Контакты", comment: "Карта, телефоны", hours: 6, points: 2, required: true },
+                            { name: "Настройки приложения", comment: "Тема, уведомления", hours: 10, points: 2, required: true }
+                        ]
+                    },
+                    {
+                        category: "Платформенная специфика",
+                        tasks: [
+                            { name: "iOS специфичные доработки", comment: "Адаптация под iOS guidelines", hours: 16, points: 4, required: true },
+                            { name: "Android специфичные доработки", comment: "Material Design 3", hours: 12, points: 3, required: true },
+                            { name: "Адаптация под планшеты", comment: "Responsive layout (требование Apple)", hours: 14, points: 4, required: true }
+                        ]
+                    },
+                    {
+                        category: "Тестирование",
+                        tasks: [
+                            { name: "Unit тесты (критичная логика)", comment: "Repository, BLoC", hours: 20, points: 5, required: false },
+                            { name: "Widget тесты", comment: "Основные экраны", hours: 16, points: 4, required: false },
+                            { name: "Integration тесты", comment: "Основные флоу", hours: 20, points: 5, required: false }
+                        ]
+                    },
+                    {
+                        category: "Оптимизация и публикация",
+                        tasks: [
+                            { name: "Оптимизация производительности", comment: "Lazy loading, кэш", hours: 12, points: 3, required: true },
+                            { name: "Подготовка к публикации", comment: "Скриншоты, описание", hours: 8, points: 2, required: true },
+                            { name: "Публикация в Google Play", comment: "Релиз", hours: 6, points: 2, required: true },
+                            { name: "Публикация в App Store", comment: "Релиз", hours: 8, points: 2, required: true }
+                        ]
+                    }
+                ]
+            },
+            additional: {
+                title: "Дополнительные работы",
+                icon: "🔧",
+                items: [
+                    {
+                        category: "DevOps",
+                        tasks: [
+                            { name: "CI/CD для backend", comment: "GitHub Actions, Docker", hours: 16, points: 4, required: true },
+                            { name: "CI/CD для frontend (web)", comment: "Auto deploy", hours: 12, points: 3, required: true },
+                            { name: "CI/CD для mobile", comment: "Fastlane, автосборки", hours: 20, points: 5, required: true },
+                            { name: "Настройка production сервера", comment: "Nginx, SSL, PostgreSQL", hours: 16, points: 4, required: true },
+                            { name: "Backup стратегия", comment: "Автоматические бэкапы БД", hours: 8, points: 2, required: true },
+                            { name: "Развертывание Stalwart Mail Server", comment: "Установка, настройка DKIM/SPF/DMARC", hours: 20, points: 5, required: true },
+                            { name: "Настройка email рассылок через админку", comment: "UI для создания и отправки рассылок", hours: 16, points: 4, required: true }
+                        ]
+                    },
+                    {
+                        category: "Документация",
+                        tasks: [
+                            { name: "User guide для админки", comment: "Инструкции", hours: 8, points: 2, required: false },
+                            { name: "Техническая документация", comment: "Архитектура, развертывание", hours: 12, points: 3, required: false }
+                        ]
+                    },
+                    {
+                        category: "Тестирование и QA",
+                        tasks: [
+                            { name: "Нагрузочное тестирование", comment: "k6/Artillery", hours: 16, points: 4, required: false },
+                            { name: "Регрессионное тестирование", comment: "После каждого спринта", hours: 40, points: 8, required: false },
+                            { name: "Приемочное тестирование", comment: "UAT с заказчиком", hours: 24, points: 6, required: true }
+                        ]
+                    },
+                    {
+                        category: "Поддержка и багфиксы",
+                        tasks: [
+                            { name: "Резерв на непредвиденные задачи", comment: "~10% от общего времени", hours: 80, points: 0, required: true }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function generateContent() {
+            const content = document.getElementById('content');
+            content.innerHTML = '';
+
+            for (const [key, section] of Object.entries(projectData)) {
+                const sectionEl = createSection(key, section);
+                content.appendChild(sectionEl);
+            }
+
+            updateTotals();
+        }
+
+        function createSection(key, section) {
+            const sectionEl = document.createElement('div');
+            sectionEl.className = 'section';
+            sectionEl.dataset.section = key;
+
+            sectionEl.innerHTML = `
+                <div class="section-header" onclick="toggleSection('${key}')">
+                    <h2>
+                        <span class="section-icon">${section.icon}</span>
+                        ${section.title}
+                    </h2>
+                    <div class="section-stats">
+                        <div><span id="section-header-hours-${key}">-</span> часов</div>
+                        <div><span id="section-header-cost-${key}">-</span> ₽</div>
+                    </div>
+                </div>
+                <div class="section-content" id="section-${key}">
+                    ${section.items.map(item => createSubsection(item, key)).join('')}
+                    <div class="section-total">
+                        <div class="section-total-label">Итого ${section.title}</div>
+                        <div class="section-total-values">
+                            <div id="section-total-hours-${key}">-</div>
+                            <div id="section-total-cost-${key}">-</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            return sectionEl;
+        }
+
+        function createSubsection(item, sectionKey) {
+            return `
+                <div class="subsection">
+                    <div class="subsection-header">${item.category}</div>
+                    ${item.tasks.map(task => createTaskItem(task, sectionKey)).join('')}
+                </div>
+            `;
+        }
+
+        function createTaskItem(task, sectionKey) {
+            const cost = task.hours * HOURLY_RATE;
+            const badge = task.required ?
+                '<span class="badge badge-required">Обязательно</span>' :
+                '<span class="badge badge-optional">Опционально</span>';
+
+            return `
+                <div class="task-item ${task.required ? 'required' : 'optional'}" data-section="${sectionKey}" data-required="${task.required}">
+                    <input type="checkbox" class="task-checkbox" ${task.required ? 'checked' : 'checked'} onchange="updateTotals()" />
+                    <div class="task-info">
+                        <div class="task-name">${task.name} ${badge}</div>
+                        <div class="task-comment">${task.comment}</div>
+                    </div>
+                    <div class="task-hours">${task.hours} ч</div>
+                    <div class="task-points">${task.points} б</div>
+                    <div class="task-cost">${formatCurrency(cost)} ₽</div>
+                </div>
+            `;
+        }
+
+        function toggleSection(key) {
+            const content = document.getElementById(`section-${key}`);
+            const header = content.previousElementSibling;
+            const icon = header.querySelector('.section-icon');
+
+            content.classList.toggle('collapsed');
+            if (icon) {
+                icon.classList.toggle('collapsed');
+            }
+        }
+
+        function updateTotals() {
+            // Update section totals
+            for (const [key, section] of Object.entries(projectData)) {
+                const sectionTasks = document.querySelectorAll(`.task-item[data-section="${key}"]`);
+                let sectionHours = 0;
+
+                sectionTasks.forEach(taskEl => {
+                    const checkbox = taskEl.querySelector('.task-checkbox');
+                    if (checkbox.checked) {
+                        const hours = parseInt(taskEl.querySelector('.task-hours').textContent);
+                        sectionHours += hours;
+                        taskEl.classList.remove('disabled');
+                    } else {
+                        taskEl.classList.add('disabled');
+                    }
+                });
+
+                const sectionCost = sectionHours * HOURLY_RATE;
+
+                // Update header stats
+                document.getElementById(`section-header-hours-${key}`).textContent = sectionHours;
+                document.getElementById(`section-header-cost-${key}`).textContent = formatCurrency(sectionCost);
+
+                // Update footer totals
+                document.getElementById(`section-total-hours-${key}`).textContent = `${sectionHours} ч`;
+                document.getElementById(`section-total-cost-${key}`).textContent = `${formatCurrency(sectionCost)} ₽`;
+            }
+
+            calculateTotals();
+        }
+
+        function calculateTotals() {
+            let totalHours = 0;
+
+            document.querySelectorAll('.task-item').forEach(taskEl => {
+                const checkbox = taskEl.querySelector('.task-checkbox');
+                if (checkbox && checkbox.checked) {
+                    const hours = parseInt(taskEl.querySelector('.task-hours').textContent);
+                    totalHours += hours;
+                }
+            });
+
+            const totalCost = totalHours * HOURLY_RATE;
+            const totalDays = Math.ceil(totalHours / 8);
+
+            document.getElementById('totalHours').textContent = `${totalHours} ч`;
+            document.getElementById('totalCost').textContent = `${formatCurrency(totalCost)} ₽`;
+            document.getElementById('totalDays').textContent = `~${totalDays} рабочих дней`;
+        }
+
+        function toggleAll(checked) {
+            document.querySelectorAll('.task-checkbox').forEach(cb => {
+                cb.checked = checked;
+            });
+            updateTotals();
+        }
+
+        function toggleOptional() {
+            document.querySelectorAll('.task-item').forEach(taskEl => {
+                const checkbox = taskEl.querySelector('.task-checkbox');
+                const isRequired = taskEl.dataset.required === 'true';
+                checkbox.checked = isRequired;
+            });
+            updateTotals();
+        }
+
+        function toggleMVP() {
+            // MVP excludes: bonus program, comparison, recurring, 1C, i18n, delivery services, some reports
+            const mvpExcludes = [
+                'Бонусная программа',
+                'Сравнение товаров',
+                'Рекарринговые платежи',
+                'Синхронизация заказов (app → 1C)',
+                'Синхронизация остатков (реалтайм)',
+                'Синхронизация цен и скидок',
+                'Обработка ошибок синхронизации',
+                'i18n инфраструктура',
+                'Переводы базовых текстов (2 языка)',
+                'Интеграция с курьерскими службами',
+                'Расчет доставки',
+                'Отчет по остаткам',
+                'Отчет по конверсии',
+                'Экспорт отчетов (Excel/PDF)',
+                'Частичная отгрузка заказа',
+                'Управление бонусами',
+                'Страница отчетов',
+                'Статистика по товарам',
+                'Анализ конверсии воронки',
+                'Массовые операции с заказами',
+                'UI для мониторинга синхронизации'
+            ];
+
+            document.querySelectorAll('.task-item').forEach(taskEl => {
+                const checkbox = taskEl.querySelector('.task-checkbox');
+                const taskName = taskEl.querySelector('.task-name').textContent;
+
+                // Check if task name includes any excluded term
+                const isExcluded = mvpExcludes.some(exclude => taskName.includes(exclude));
+                checkbox.checked = !isExcluded;
+            });
+
+            updateTotals();
+        }
+
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('ru-RU').format(value);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            generateContent();
+        });
+    </script>
+</body>
+
+</html>
