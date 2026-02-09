@@ -349,6 +349,38 @@
             text-align: center;
         }
 
+        .important-notice {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+            padding: 25px 30px;
+            margin: 0 30px 30px 30px;
+            border-radius: 8px;
+            border-left: 4px solid var(--danger-color);
+            box-shadow: var(--shadow);
+        }
+
+        .important-notice h3 {
+            color: var(--danger-color);
+            margin-bottom: 12px;
+            font-size: 1.125rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .important-notice p {
+            color: var(--text-primary);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .important-notice p:last-child {
+            margin-bottom: 0;
+        }
+
+        .important-notice strong {
+            color: var(--danger-color);
+        }
+
         .recommendations {
             background: white;
             padding: 30px;
@@ -438,6 +470,15 @@
                 flex-direction: column;
                 gap: 10px;
             }
+
+            .important-notice {
+                margin: 0 20px 20px 20px;
+                padding: 20px;
+            }
+
+            .important-notice h3 {
+                font-size: 1rem;
+            }
         }
 
         .legend {
@@ -474,15 +515,15 @@
 <body>
     <div class="container">
         <header>
-            <h1>Оценка разработки E-Commerce платформы</h1>
-            <p>Молочная продукция • Полный цикл разработки</p>
+            <h1>Предварительная оценка разработки E-Commerce платформы</h1>
+            <p>Молочная продукция • Полный цикл разработки • Предварительная оценка разработки</p>
         </header>
 
         <div class="summary-cards">
             <div class="summary-card">
                 <h3>Общая стоимость</h3>
                 <div class="value" id="totalCost">-</div>
-                <div class="subvalue">при ставке 3,000 ₽/час</div>
+                <div class="subvalue">при ставке 4,000 ₽/час</div>
             </div>
             <div class="summary-card">
                 <h3>Общее время</h3>
@@ -494,6 +535,14 @@
                 <div class="value">6 мес</div>
                 <div class="subvalue">До августа 2026</div>
             </div>
+        </div>
+
+        <div class="important-notice">
+            <h3>⚠️ Важное замечание</h3>
+            <p><strong>Данная оценка не включает разработку дизайна.</strong> Расчёт выполнен из условия, что заказчик
+                предоставляет готовые дизайн-макеты в Figma или другом формате.</p>
+            <p>Если требуется разработка UI/UX дизайна (прототипирование, дизайн-концепция, макеты всех экранов), это
+                оценивается отдельно после обсуждения ваших требований и предпочтений.</p>
         </div>
 
         <div class="controls">
@@ -524,7 +573,7 @@
     </div>
 
     <script>
-        const HOURLY_RATE = 3000;
+        const HOURLY_RATE = 4000;
 
         const projectData = {
             backend: {
